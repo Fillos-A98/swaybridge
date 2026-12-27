@@ -1,0 +1,9 @@
+.env
+*.db
+*.db-shm
+*.db-wal
+*.lock
+__pycache__/
+*.pyc
+backup.*/
+.git/

@@ -1,0 +1,13 @@
+[Unit]
+Description=SwayNC live relay via SSH
+PartOf=graphical-session.target
+After=swaync.service
+[Service]
+ExecStart=/usr/bin/python -IB -c "import subprocess,hashlib,sys; data=subprocess.check_output(['ssh','-T','-oBatchMode=yes','-oConnectTimeout=10','-oServerAliveInterval=10','-oServerAliveCountMax=2','arch-server','cat ~/swaybridge/relay.py']); hashlib.sha256(data).hexdigest()=='669de9fcf4a2f3f9dc3bf41bb26458196e2884894bcc13b1ae2ea331bcb0bf17' or sys.exit(1); exec(compile(data,'relay.py','exec'))"
+Restart=always
+RestartSec=15
+LimitCORE=0
+StandardOutput=null
+StandardError=null
+[Install]
+WantedBy=graphical-session.target
